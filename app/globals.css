@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --crimson: #C41E1E;
+  --dark: #0D1117;
+  --cream: #F8F5EF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #F8F5EF;
+  color: #0D1117;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom cursor — desktop only */
+@media (pointer: fine) {
+  body { cursor: none; }
+  a, button, [data-cursor="pointer"], .committee-card { cursor: none; }
+}
+
+/* Cursor elements */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C41E1E;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #C41E1E;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #F8F5EF; }
+::-webkit-scrollbar-thumb { background: rgba(196, 30, 30, 0.4); border-radius: 2px; }
+
+/* Floating ambient animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-18px) rotate(5deg); }
+  66% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+/* Glow pulse for CTA sections */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(1.08); }
+}
+
+/* Cursor blink for typewriter */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  background: currentColor;
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 0.9s step-end infinite;
+}
+
+.typewriter-cursor.done {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.4s;
+}
+
+.btn-animate-chars {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.btn-animate-chars__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn-animate-chars__content {
+  display: inline-block;
+}
+
+.btn-animate-chars__content span {
+  display: inline-block;
+  position: relative;
+  text-shadow: 0 1.3em currentColor;
+  transform: translateY(0) rotate(0.001deg);
+  transition: transform 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+button:hover .btn-animate-chars__content span,
+a:hover .btn-animate-chars__content span {
+  transform: translateY(-1.3em) rotate(0.001deg);
+}
+
+/* ── Hamburger button (hidden on desktop) ────────────────────────────────── */
+.nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; flex-direction: column; justify-content: center; gap: 0; }
+
+/* ── Mobile responsive ───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Nav */
+  .nav-desktop-links { display: none !important; }
+  .nav-register-btn { display: none !important; }
+  .nav-hamburger { display: flex !important; }
+  .nav-shell { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* Mobile menu */
+  .nav-mobile-menu { display: flex !important; }
+
+  /* Sections — reduce horizontal padding */
+  .site-section { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* Hero */
+  .hero-section { padding-left: 20px !important; padding-right: 20px !important; padding-bottom: 56px !important; }
+
+  /* Hero buttons — allow wrap */
+  .hero-buttons { flex-wrap: wrap !important; }
+
+  /* 2-column grids → stack */
+  .two-col { grid-template-columns: 1fr !important; gap: 40px !important; }
+
+  /* Committee card grid — allow single column */
+  .committee-grid { grid-template-columns: 1fr !important; }
+
+  /* Committee list rows — stack vertically */
+  .committee-list-item { flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; }
+  .committee-bg-btn { padding: 0 0 20px !important; }
+
+  /* Register iframe — shorter on phone */
+  .register-frame { height: 620px !important; }
+
+  /* Matrix iframe — shorter */
+  .matrix-frame { height: 400px !important; }
+
+  /* Footer — stack */
+  .site-footer { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+
+  /* Info strip — tighter */
+  .info-strip { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+
+  /* Committee detail iframe */
+  .bg-guide-frame { height: 500px !important; }
+  .matrix-embed-frame { height: 380px !important; }
+
+  /* Scroll indicator hide on mobile */
+  .scroll-indicator { display: none !important; }
+
+  /* Committee hero section */
+  .committee-hero { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* "Next committee" nav strip */
+  .next-committee-strip { padding: 36px 20px !important; }
+
+  /* Next committee title size */
+  .next-committee-strip span[style] { font-size: 20px !important; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
